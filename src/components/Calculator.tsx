@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import './Calculadora.css';
+import './Calculator.css';
 
-function Calculadora() {
+function Calculator() {
   const [num1, setNum1] = useState('');
   const [num2, setNum2] = useState('');
-  const [result, setResult] = useState(null);   
+  const [resultado, setResultado] = useState<number | null>(null);
   const [error, setError] = useState('');
 
   const limpiar = () => {
@@ -43,7 +43,7 @@ function Calculadora() {
     setError('');
   };
 
-  const inputsValidos = num1 !== '' && num2 !== '' && !isNaN(num1) && !isNaN(num2);
+  const inputsValidos = num1 !== '' && num2 !== '' && !isNaN(Number(num1)) && !isNaN(Number(num2));
 
    return (
     <div className="calculadora">
@@ -81,4 +81,4 @@ function Calculadora() {
   );
 }
 
-export default Calculadora;
+export default Calculator;
